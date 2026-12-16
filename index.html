@@ -1,55 +1,33 @@
-<html>
-	<head>
-		<title>NeverSSL - Connecting ... </title>
-		<style>
-		body {
-			font-family: Montserrat, helvetica, arial, sans-serif;
-			font-size: 16x;
-			color: #444444;
-			margin: 0;
-		}
-		h2 {
-			font-weight: 700;
-			font-size: 1.6em;
-			margin-top: 30px;
-		}
-		p {
-			line-height: 1.6em;
-		}
-		.container {
-			max-width: 650px;
-			margin: 20px auto 20px auto;
-			padding-left: 15px;
-			padding-right: 15px
-		}
-		.header {
-			background-color: #42C0FD;
-			color: #FFFFFF;
-			padding: 10px 0 10px 0;
-			font-size: 2.2em;
-		}
-		.notice {
-			background-color: red;
-			color: white;
-			padding: 10px 0 10px 0;
-			font-size: 1.25em;
-			animation: flash 4s infinite;
-		}
-		@keyframes flash {
-		0% {
-			background-color: red;
-		}
-		50% {
-			background-color: #AA0000;
-		}
-		0% {
-			background-color: red;
-		}
-		}
-		<!-- CSS from Mark Webster https://gist.github.com/markcwebster/9bdf30655cdd5279bad13993ac87c85d -->
-		</style>
-
-		<script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NeverSSL — Getting you online</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3CclipPath id='r'%3E%3Crect width='32' height='32' rx='6'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23r)'%3E%3Crect width='16' height='16' fill='%2342C0FD'/%3E%3Cpath d='M0 16V0a16 16 0 0 1 16 16z' fill='%23fff'/%3E%3Crect x='16' width='16' height='16' fill='%23444'/%3E%3Ccircle cx='24' cy='8' r='5.5' fill='%23FFC83D'/%3E%3Crect y='16' width='16' height='16' fill='%23A1DFFE'/%3E%3Cpath d='M0 16h16L0 32z' fill='%231D8BC4'/%3E%3Crect x='16' y='16' width='16' height='16' fill='%23fff'/%3E%3Cpath d='M16 32a8 8 0 0 1 16 0z' fill='%2342C0FD'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#444;background:#fff}
+header{position:relative;overflow:hidden;background:#42C0FD;color:#fff;padding:40px 20px;padding:40px max(20px,calc((100% - 600px)/2))}
+header canvas{position:absolute;top:0;left:0;width:100%;height:100%}
+header div{position:relative;background:#FFC83D;color:#333;padding:14px 16px;margin:0 -16px;border-radius:10px}
+header h1{margin:0;font-size:2em;letter-spacing:.02em}
+header p{margin:4px 0 0;font-size:1.15em}
+.d i{font-style:normal;animation:d 1.2s infinite}
+.d i+i{animation-delay:.2s}
+.d i+i+i{animation-delay:.4s}
+@keyframes d{0%,100%{opacity:.2}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.d i{animation:none}}
+.go{margin:24px 0 0}
+.notice{margin:24px 0 0;padding:12px 16px;border-left:4px solid #FFC83D;background:#FFF8E1;border-radius:4px}
+a{color:#1D8BC4}
+main,footer{max-width:640px;margin:0 auto;padding:0 20px}
+h2{color:#1D8BC4;font-size:1.2em;margin:32px 0 6px}
+code{background:#EEF8FE;padding:1px 6px;border-radius:4px}
+footer{color:#888;font-size:.85em;padding-top:24px;padding-bottom:40px}
+</style>
+<!-- Random-subdomain redirect: unchanged from the current homepage -->
+<script>
 			var adjectives = [ 'cool' , 'calm' , 'relaxed', 'soothing', 'serene', 'slow',
 							'beautiful', 'wonderful', 'wonderous', 'fun', 'good',
 							'glowing', 'inner', 'grand', 'majestic', 'astounding',
@@ -60,7 +38,7 @@
 			var nouns =	  [ 'day', 'dawn', 'peace', 'smile', 'love', 'zen', 'laugh',
 							'yawn', 'poem', 'song', 'joke', 'verse', 'kiss', 'sunrise',
 							'sunset', 'eclipse', 'moon', 'rainbow', 'rain', 'plan',
-							'play', 'chart', 'children', 'stars', 'path', 'secret',
+							'play', 'chart', 'birds', 'stars', 'pathway', 'secret',
 							'treasure', 'melody', 'magic', 'spell', 'light', 'morning'];
 
 			var prefix =
@@ -69,63 +47,54 @@
 					+
 					// Coupled with a zen noun
 					nouns.sort(function(){return 0.5-Math.random()}).slice(-1).join('');
-			window.location.href = 'http://' + prefix + '.neverssl.com/online';
+			// Add #noredirect to the URL to preview this page without redirecting
+			if (location.hash != '#noredirect')
+				window.location.replace('http://' + prefix + '.neverssl.com/online');
 		</script>
-	</head>
-	<body>
-	<noscript>
-		<div class="notice">
-			<div class="container">
-				⚠️ JavaScript appears to be disabled. NeverSSL's cache-busting works better if you enable JavaScript for <code>neverssl.com</code>.
-			</div>
-		</div>
-	</noscript>
-	<div class="header">
-		<div class="container">
-		<h1>NeverSSL</h1>
-		</div>
-	</div>
-	<div class="content">
-	<div class="container">
+</head>
+<body>
+<header>
+  <canvas id="c" aria-hidden="true"></canvas>
+  <div>
+    <h1>NeverSSL</h1>
+    <p id="s">Helping you get online</p>
+  </div>
+</header>
+<script>document.getElementById("s").innerHTML='Getting you online<span class="d"><i>.</i><i>.</i><i>.</i></span>';</script>
+<main>
+<p class="go" id="g" hidden>This page will move you along in a moment. If nothing happens, <a id="l" href="/online/">continue here</a>.</p>
+<script>document.getElementById("l").href='http://'+prefix+'.neverssl.com/online';document.getElementById("g").hidden=false;</script>
+<noscript>
+  <p class="notice">JavaScript appears to be turned off. NeverSSL still works, but it's better at avoiding stale, saved copies of this page if you allow JavaScript for <code>neverssl.com</code>.</p>
 
-	<h1 id="status"></h1>
-	<script>document.querySelector("#status").textContent = "Connecting ...";</script>
-	<noscript>
+  <h2>What's happening?</h2>
+  <p>Public wifi in hotels, airports, cafés, and trains often wants you to accept terms or sign in before it lets you online. To show you that page, the network has to intercept the first website you visit.</p>
+  <p>That used to work fine. Now nearly every site uses encrypted HTTPS, which is great for your security but means the network <em>can't</em> intercept it. So the sign-in page never appears, and everything just seems broken.</p>
 
-		<h2>What?</h2>
-		<p>This website is for when you try to open Facebook, Google, Amazon, etc
-		on a wifi network, and nothing happens. Type "http://neverssl.com"
-		into your browser's url bar, and you'll be able to log on.</p>
+  <h2>How NeverSSL helps</h2>
+  <p>NeverSSL is a plain, unencrypted HTTP site. Networks can intercept it easily, which is exactly what lets them show you their sign-in page.</p>
+  <p>Next time you're stuck, type <code>http://neverssl.com</code> into your address bar. Bookmarking it makes it even easier.</p>
 
-		<h2>How?</h2>
-		<p>neverssl.com will never use SSL (also known as TLS). No
-		encryption, no strong authentication, no <a
-		href="https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security">HSTS</a>,
-		no HTTP/2.0, just plain old unencrypted HTTP and forever stuck in the dark
-		ages of internet security.</p>
+  <h2>Is it safe?</h2>
+  <p>This page asks for nothing, collects nothing, and has nothing to protect. But because it's unencrypted, please don't use plain HTTP sites for anything private. For everything else, HTTPS is the right choice, and the rest of the web already uses it.</p>
 
-		<h2>Why?</h2>
-		<p>Normally, that's a bad idea. You should always use SSL and secure
-		encryption when possible. In fact, it's such a bad idea that most websites
-		are now using https by default.</p>
-
-		<p>And that's great, but it also means that if you're relying on
-		poorly-behaved wifi networks, it can be hard to get online.  Secure
-		browsers and websites using https make it impossible for those wifi
-		networks to send you to a login or payment page. Basically, those networks
-		can't tap into your connection just like attackers can't. Modern browsers
-		are so good that they can remember when a website supports encryption and
-		even if you type in the website name, they'll use https.</p>
-
-		<p>And if the network never redirects you to this page, well as you can
-		see, you're not missing much.</p>
-
-        <a href="https://twitter.com/neverssl">Follow @neverssl</a>
-
-	</noscript>
-
-	</div>
-	</div>
-
-	</body>
+  <p>And if the network never sends you to a sign-in page? Well, as you can see, you're not missing much.</p>
+  <p><a href="https://twitter.com/neverssl">Follow @neverssl</a></p>
+</noscript>
+</main>
+<footer>
+  NeverSSL: plain old HTTP, on purpose, so you can get online.
+</footer>
+<script>
+var W;
+function D(){var R=Math.random,d=window.devicePixelRatio||1,w=W=c.offsetWidth,h=c.offsetHeight,n=Math.ceil(w/50),m=Math.ceil(h/50),x=c.getContext("2d"),P=["#42C0FD","#fff","#444","#A1DFFE","#1D8BC4"],C=function(){return P[R()*5|0]},Q=Math.PI/2,i,b,f;
+c.width=w*d;c.height=h*d;
+for(i=0;i<n*m;i++){x.setTransform(d,0,0,d,(i%n*50+25)*d,((i/n|0)*50+25)*d);x.rotate((R()*4|0)*Q);
+x.fillStyle=b=C();x.fillRect(-25,-25,50,50);do f=C();while(f==b);x.fillStyle=f;x.beginPath();
+[function(){x.moveTo(-25,-25);x.arc(-25,-25,50,0,Q)},function(){x.moveTo(-25,-25);x.lineTo(25,-25);x.lineTo(-25,25)},function(){x.arc(0,0,R()<.5?25:12,0,7)},function(){x.rect(-25,-25,50,25)},function(){x.arc(-25,0,25,-Q,Q)}][R()*5|0]();x.fill()}}
+D();
+window.onresize=function(){if(c.offsetWidth!=W)D()};
+if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))setInterval(function(){if(!document.hidden)D()},1000);
+</script>
+</body>
 </html>
